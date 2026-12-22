@@ -1,0 +1,43 @@
+package in.co.rays.jdbc;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class TestConnection {
+
+	public static void main(String[] args) throws Exception {
+
+		// load driver
+		Class.forName("com.mysql.cj.jdbc.Driver");
+
+		// make connection to database
+		Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+
+		System.out.println("connection successfuly. --database: " + conn.getCatalog());
+
+		// create statement to run queries
+		Statement stmt = conn.createStatement();
+
+		// get resultSet
+
+		int i = stmt.executeUpdate("alter table st_user add login varchar(45)");
+
+		System.out.println(i);
+
+		ResultSet rs = stmt.executeQuery("select * from st_user");
+
+		while (rs.next()) {
+			System.out.println(rs.getInt("id"));
+			System.out.println(rs.getString("firstt_name"));
+			System.out.println(rs.getString("last_name"));
+			System.out.println(rs.getString("login"));
+			System.out.println(rs.getString("password"));
+			System.out.println(rs.getDate("dob"));
+			System.out.println("----------");
+		}
+
+	}
+
+}
