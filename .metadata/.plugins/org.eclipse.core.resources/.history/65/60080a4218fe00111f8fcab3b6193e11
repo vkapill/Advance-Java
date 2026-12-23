@@ -1,0 +1,33 @@
+package in.co.rays.jdbc;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+
+public class RepairRequestModule {
+
+	public static void main(String[] args) throws Exception {
+
+		// class loader
+		Class.forName("com.mysql.cj.jdbc.Driver");
+
+		// make connection
+		Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+
+		// Create statement to run queries
+		Statement stmt = conn.createStatement();
+
+		//stmt.executeUpdate(
+//				"create table RepairRequestModule(id int primary key,deviceName varchar(100),deviceBrand varchar(50), problemDescription varchar(255),repairCost int,repairStatus varchar(30))");
+
+		int i = stmt.executeUpdate("insert into repairrequestmodule values(1, 'Laptop', 'HP', 'Screen not working', 3500, 'Completed'),\r\n"
+				+ "(2, 'Mobile', 'Samsung', 'Battery draining quickly', 1200, 'Pending'),\r\n"
+				+ "(3, 'Laptop', 'Dell', 'Keyboard not working', 1800, 'In Progress'),\r\n"
+				+ "(4, 'Mobile', 'Apple', 'Display broken', 8500, 'Completed'),\r\n"
+				+ "(5, 'Tablet', 'Lenovo', 'Charging port damaged', 1500, 'Pending'),");
+		
+		System.out.println("rows affected: "+i);
+		
+	}
+
+}

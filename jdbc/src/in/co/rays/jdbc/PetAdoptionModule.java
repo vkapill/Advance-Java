@@ -25,9 +25,19 @@ public class PetAdoptionModule {
 		
 //		System.out.println("rows affected: ");
 		
-		int i = stmt.executeUpdate("update petadoptionmodule set petType = 'dog' where id = 3");
+		ResultSet rs = stmt.executeQuery("select * from petadoptionmodule");
 		
-		System.out.println("rows affected: " + i);
+		System.out.println(rs);
 		
+		while (rs.next()) {
+		
+		System.out.println(rs.getInt("id"));
+		System.out.println(rs.getString("petName"));
+		System.out.println(rs.getString("petType"));
+		System.out.println(rs.getString("login"));
+		System.out.println(rs.getString("password"));
+		System.out.println(rs.getDate("dob"));
+		System.out.println("----------");
+		}
 	}
 }

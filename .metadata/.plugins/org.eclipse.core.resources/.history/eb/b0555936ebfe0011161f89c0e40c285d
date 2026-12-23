@@ -1,0 +1,47 @@
+package com.rays.jdbc.transaction;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+
+public class VendingMachineModule {
+
+	public static void main(String[] args) throws Exception {
+		
+		Connection conn = null;
+		
+		try {
+			
+			
+			
+			//loader class
+			
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			
+			conn.setAutoCommit(false);
+			
+			//make connection
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+			
+			//create statement to run queries
+			Statement stmt = conn.createStatement();
+			
+			stmt.executeUpdate("create table vending_machine_module");
+			
+			conn.commit();
+			
+		} catch (Exception e) {
+			
+			System.out.println(e.getMessage());
+			
+			conn.rollback();
+			
+		} finally {
+			
+			conn.close();
+			
+		}
+		
+	}
+	
+}
