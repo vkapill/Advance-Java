@@ -2,19 +2,25 @@ package com.rays.jdbc.preparedstatement;
 
 public class MarksheetBean {
 
-	
-	private int id;
-	private String name;
-	private String company;
-	private int salary;
-	private int dept_id;
-	
-	
+     private int id;
+     private String rollNo;
+     private String name;
+     private int phy;
+     private int chm;
+     private int maths;
+     
+     
 	public int getId() {
 		return id;
 	}
 	public void setId(int id) {
 		this.id = id;
+	}
+	public String getRollNo() {
+		return rollNo;
+	}
+	public void setRollNo(String rollNo) {
+		this.rollNo = rollNo;
 	}
 	public String getName() {
 		return name;
@@ -22,25 +28,25 @@ public class MarksheetBean {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public String getCompany() {
-		return company;
+	public int getPhy() {
+		return phy;
 	}
-	public void setCompany(String company) {
-		this.company = company;
+	public void setPhy(int phy) {
+		this.phy = phy;
 	}
-	public int getSalary() {
-		return salary;
+	public int getChm() {
+		return chm;
 	}
-	public void setSalary(int salary) {
-		this.salary = salary;
+	public void setChm(int chm) {
+		this.chm = chm;
 	}
-	public int getDept_id() {
-		return dept_id;
+	public int getMaths() {
+		return maths;
 	}
-	public void setDept_id(int dept_id) {
-		this.dept_id = dept_id;
+	public void setMaths(int maths) {
+		this.maths = maths;
 	}
-	
-	
+     
+     
 	
 }

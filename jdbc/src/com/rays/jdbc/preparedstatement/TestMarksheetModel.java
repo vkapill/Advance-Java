@@ -6,27 +6,19 @@ public class TestMarksheetModel {
 		
 		MarksheetBean bean = new MarksheetBean();
 		
-		bean.setId(15);
-		bean.setName("mukesh");
-		bean.setCompany("tcs");
-		bean.setSalary(46000);
-		bean.setDept_id(10);
+		bean.setId(1);
+		bean.setRollNo("21");
+		bean.setName("savan");
+		bean.setPhy(33);
+		bean.setChm(33);
+		bean.setMaths(33);
 		
+	    MarksheetModel model = new MarksheetModel();
+	    
+	    int id = model.add(bean);
+	    System.out.println("record inserted at id: "+id);
+	    
 		
-		MarksheetModel model = new MarksheetModel();
-		
-		int id = model.add(bean);
-		System.out.println("record inserted at id: "+id);
-		
-		bean.setId(16);
-		bean.setName("mohan");
-		bean.setCompany("infosys");
-		bean.setSalary(40000);
-		bean.setDept_id(10);
-		
-		
-		id = model.add(bean);
-		System.out.println("record inserted at id: "+id);
 	}
 	
 }
