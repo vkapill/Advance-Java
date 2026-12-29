@@ -3,6 +3,7 @@ package com.rays.jdbc.preparedstatement;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class WaterTankModel {
@@ -130,4 +131,46 @@ public class WaterTankModel {
 		
 	}
 
+    public WaterTankBean findByPk(int id) throws Exception {
+    	
+
+		Connection conn = null;
+		WaterTankBean bean = null;
+		
+		try {
+			
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+			
+			PreparedStatement pstmt = conn.prepareStatement("select * from water_tank where id = ?");
+    	
+			pstmt.setInt(1, id);
+			
+			ResultSet rs = pstmt.executeQuery();
+			
+			while(rs.next()) {
+				
+			bean = new WaterTankBean();
+			
+			bean.setId(rs.getInt("id"));
+			bean.setTankCode(rs.getString("tankCode"));
+			bean.setLocation(rs.getString("location"));
+			bean.setCapacityLiters(rs.getInt("capacityLiters"));
+			bean.setCurrentLevel(rs.getInt("currentLevel"));
+			bean.setLastCleaningDate(rs.getDate("lastCleaningDate"));
+				
+			}
+			
+		} catch (Exception e) {
+			
+			System.out.println(e.getMessage());
+			
+		} finally {
+			
+			conn.close();
+			
+		}
+		return bean;
+    }
 }

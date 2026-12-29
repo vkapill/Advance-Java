@@ -14,8 +14,8 @@ public class TestWaterTank {
 //		bean.setCapacityLiters(130);
 //		bean.setCurrentLevel(80);
 //		bean.setLastCleaningDate(java.sql.Date.valueOf("2026-11-26"));
-////		
-		WaterTankModel model = new WaterTankModel();
+////		```1
+		WaterTankModel model = new WaterTankModel(); 
 //		int id = model.add(bean);
 //		
 //		System.out.println("update at id: "+id);
@@ -25,13 +25,38 @@ public class TestWaterTank {
 		
 //		
 //		System.out.println("update at id: "+id);
+//		
+//		bean.setId(4);
+//		bean.setLocation("ward 75");
+//		
+//		int id = model.update(bean);
+//		
+//		System.out.println("update at id: "+id);
 		
-		bean.setId(4);
-		bean.setLocation("ward 75");
+		testFindByPk();
 		
-		int id = model.update(bean);
 		
-		System.out.println("update at id: "+id);
+	}
+
+	private static void testFindByPk() throws Exception {
+		// TODO Auto-generated method stub
+		WaterTankBean bean = new WaterTankBean();
+		WaterTankModel model = new WaterTankModel();
+		
+		bean = model.findByPk(1);
+		
+		if (bean != null) {
+		
+		System.out.println(bean.getId());
+		System.out.println(bean.getTankCode());
+		System.out.println(bean.getLocation());
+		System.out.println(bean.getCapacityLiters());
+		System.out.println(bean.getCurrentLevel());
+		System.out.println(bean.getLastCleaningDate());
+		
+		} else {
+			System.out.println("record not found");
+		}
 	}
 	
 }
